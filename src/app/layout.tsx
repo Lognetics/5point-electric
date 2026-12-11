@@ -3,12 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ApertureIntro } from "@/components/ApertureIntro";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LeadPopup } from "@/components/LeadPopup";
 import { PromoPopup } from "@/components/Promo";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getPromo, getSettings } from "@/lib/content";
 import { getMenu } from "@/lib/menu";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, whatsappLink } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -63,6 +64,8 @@ function organizationJsonLd() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const promo = getPromo();
+  const settings = getSettings();
+  const waLink = whatsappLink(settings);
   return (
     <html lang="en-NG" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
@@ -77,11 +80,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SmoothScroll />
         <ApertureIntro />
-        <Header menu={getMenu()} />
+        <Header menu={getMenu()} quoteHref={waLink || "/quote"} />
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppButton />
         {promo?.popup && <PromoPopup promo={promo} />}
+        {settings.whatsappNumber && <LeadPopup number={settings.whatsappNumber} link={waLink} />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

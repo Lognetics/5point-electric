@@ -1,21 +1,22 @@
-import { MessageCircle } from "lucide-react";
 import { getSettings } from "@/lib/content";
-import { whatsappHref } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
-// Renders nothing until a WhatsApp number is set in the CMS, so visitors never see a dead link.
+/** Floating WhatsApp button on every page. Hidden until a WhatsApp link or number is set in the CMS. */
 export function WhatsAppButton() {
-  const s = getSettings();
-  const href = whatsappHref(s.whatsappNumber, s.whatsappMessage);
+  const href = whatsappLink(getSettings());
   if (!href) return null;
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Enquire on WhatsApp"
-      className="fixed right-5 bottom-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-leaf text-ink shadow-xl shadow-ink/30 transition-transform duration-300 hover:scale-105"
+      aria-label="Chat with 5Points on WhatsApp"
+      className="group fixed right-4 bottom-4 z-40 flex h-14 items-center gap-2 rounded-full bg-[#25D366] pr-4 pl-3.5 text-white shadow-xl shadow-ink/30 transition-transform duration-300 hover:scale-105 sm:right-5 sm:bottom-5"
     >
-      <MessageCircle size={24} aria-hidden="true" />
+      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.4s] motion-reduce:hidden" aria-hidden="true" />
+      <WhatsAppIcon size={28} />
+      <span className="text-[0.8rem] font-medium">Chat with us</span>
     </a>
   );
 }

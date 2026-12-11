@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/content";
-import { NAV_LINKS, SOLUTIONS } from "@/lib/site";
+import { NAV_LINKS, SOLUTIONS, whatsappLink } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
 const SOCIALS = [
@@ -12,6 +12,7 @@ const SOCIALS = [
 
 export function Footer() {
   const s = getSettings();
+  const quoteHref = whatsappLink(s) || "/quote";
   const socials = SOCIALS.filter(([key]) => s.socials[key]);
   const heading = "label mb-5 text-white/45";
   const link = "text-white/85 transition-colors hover:text-leaf";
@@ -37,7 +38,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/quote" className={link}>Get a Quote</Link>
+                <a href={quoteHref} target="_blank" rel="noopener noreferrer" className={link}>Get a Quote</a>
               </li>
             </ul>
           </nav>

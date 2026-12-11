@@ -30,6 +30,8 @@ const settingsSchema = z.object({
   phone: z.string().default(""),
   email: z.string().default(""),
   whatsappNumber: z.string().default(""),
+  /** Short link (e.g. wa.link) used by every WhatsApp and "Get a Quote" button. */
+  whatsappLink: z.string().default(""),
   whatsappMessage: z.string().default(""),
   socials: z.object({
     linkedin: z.string().default(""),

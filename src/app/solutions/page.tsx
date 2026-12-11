@@ -44,7 +44,7 @@ const SECTIONS = [
   {
     id: "industrial-solar",
     imageKey: "industrialSolar",
-    service: "Industrial Solar Systems",
+    service: "Industrial Solar and Inverter Systems",
     title: "Industrial Solar Energy Solutions",
     text: "We deliver industrial solar systems in Nigeria, designed for commercial, industrial, and institutional sites that need dependable and efficient energy.",
     points: ["Solar energy systems for commercial and industrial applications", "Solar panels, inverters, and battery energy storage", "Solutions shaped around how each site uses energy"],

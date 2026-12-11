@@ -38,7 +38,7 @@ export const SOLUTIONS = [
   {
     id: "industrial-solar",
     imageKey: "industrialSolar",
-    service: "Industrial Solar Systems",
+    service: "Industrial Solar and Inverter Systems",
     cardTitle: "Industrial-Grade Solar Systems",
     cardText:
       "Delivering robust solar energy systems designed for commercial, industrial, and institutional applications, providing dependable and efficient energy solutions.",
@@ -61,4 +61,9 @@ export function mapsDirectionsHref(query: string) {
 
 export function mapsEmbedSrc(query: string) {
   return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+}
+
+/** The site-wide WhatsApp link: the CMS short link if set, otherwise one built from the number. */
+export function whatsappLink(s: { whatsappLink: string; whatsappNumber: string; whatsappMessage: string }) {
+  return s.whatsappLink || whatsappHref(s.whatsappNumber, s.whatsappMessage);
 }

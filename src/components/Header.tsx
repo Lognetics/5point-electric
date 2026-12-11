@@ -30,6 +30,13 @@ import type { MenuFeature, MenuSection } from "@/lib/menu";
 import { ArrowRoll } from "./Cta";
 import { Logo } from "./Logo";
 import { pauseScroll } from "./SmoothScroll";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+/** next/link for pages on the site; a plain new-tab link for outside addresses such as WhatsApp. */
+function NavLink({ href, ...props }: React.ComponentProps<"a"> & { href: string }) {
+  if (/^https?:\/\//.test(href)) return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
+  return <Link href={href} {...props} />;
+}
 
 const ICONS: Record<string, typeof Car> = {
   building: Building2,
@@ -52,7 +59,7 @@ const ICONS: Record<string, typeof Car> = {
 const OPEN_DELAY = 80;
 const CLOSE_DELAY = 160;
 
-export function Header({ menu }: { menu: MenuSection[] }) {
+export function Header({ menu, quoteHref = "/quote" }: { menu: MenuSection[]; quoteHref?: string }) {
   const pathname = usePathname();
   const [mobileFor, setMobileFor] = useState<string | null>(null);
   const [openPanel, setOpenPanel] = useState<string | null>(null);
@@ -195,10 +202,11 @@ export function Header({ menu }: { menu: MenuSection[] }) {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <Link href="/quote" className="btn btn-leaf hidden !min-h-[3.125rem] sm:inline-flex">
+            <NavLink href={quoteHref} className="btn btn-leaf hidden !min-h-[3.125rem] sm:inline-flex">
+              <WhatsAppIcon size={17} />
               Get a Quote
               <ArrowRoll />
-            </Link>
+            </NavLink>
             <button
               type="button"
               className="grid h-[3.125rem] w-[3.125rem] place-items-center rounded-full bg-white/10 xl:hidden"
@@ -238,7 +246,7 @@ export function Header({ menu }: { menu: MenuSection[] }) {
                     const Icon = link.icon ? ICONS[link.icon] : null;
                     return (
                       <li key={link.href}>
-                        <Link
+                        <NavLink
                           href={link.href}
                           onClick={closePanel}
                           className="group flex items-center gap-3.5 rounded-[14px] p-3 transition-colors hover:bg-white/[0.06] focus-visible:bg-white/[0.06]"
@@ -259,7 +267,7 @@ export function Header({ menu }: { menu: MenuSection[] }) {
                             aria-hidden="true"
                             className="shrink-0 text-white/0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-leaf"
                           />
-                        </Link>
+                        </NavLink>
                       </li>
                     );
                   })}
@@ -272,7 +280,7 @@ export function Header({ menu }: { menu: MenuSection[] }) {
         )}
       </div>
 
-      {mobileOpen && <MobileMenu menu={menu} isActive={isActive} onNavigate={() => setMobileFor(null)} />}
+      {mobileOpen && <MobileMenu menu={menu} quoteHref={quoteHref} isActive={isActive} onNavigate={() => setMobileFor(null)} />}
     </header>
   );
 }
@@ -336,7 +344,7 @@ function Feature({ feature, onNavigate }: { feature: MenuFeature; onNavigate: ()
   );
 }
 
-function MobileMenu({ menu, isActive, onNavigate }: { menu: MenuSection[]; isActive: (href: string) => boolean; onNavigate: () => void }) {
+function MobileMenu({ menu, quoteHref, isActive, onNavigate }: { menu: MenuSection[]; quoteHref: string; isActive: (href: string) => boolean; onNavigate: () => void }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const row = "flex w-full items-center justify-between py-4 text-left text-[1.6rem] leading-tight font-medium tracking-[-0.035em]";
 
@@ -369,9 +377,9 @@ function MobileMenu({ menu, isActive, onNavigate }: { menu: MenuSection[]; isAct
                     </li>
                     {item.links.map((link) => (
                       <li key={link.href}>
-                        <Link href={link.href} onClick={onNavigate} className="block rounded-[12px] px-3 py-2.5 text-[0.85rem] text-white/80 active:bg-white/[0.06]">
+                        <NavLink href={link.href} onClick={onNavigate} className="block rounded-[12px] px-3 py-2.5 text-[0.85rem] text-white/80 active:bg-white/[0.06]">
                           {link.label}
-                        </Link>
+                        </NavLink>
                       </li>
                     ))}
                   </ul>
@@ -385,10 +393,11 @@ function MobileMenu({ menu, isActive, onNavigate }: { menu: MenuSection[]; isAct
           </li>
         ))}
         <li className="pt-7">
-          <Link href="/quote" onClick={onNavigate} className="btn btn-leaf w-full">
-            Get a Quote
+          <NavLink href={quoteHref} onClick={onNavigate} className="btn btn-leaf w-full">
+            <WhatsAppIcon size={18} />
+            Get a Quote on WhatsApp
             <ArrowRoll />
-          </Link>
+          </NavLink>
         </li>
       </ul>
     </nav>

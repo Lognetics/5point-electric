@@ -4,12 +4,22 @@
   "description": "An electric mobility and clean energy solutions provider advancing sustainable transportation and energy infrastructure in Nigeria.",
   "brandMessage": "Powering Progress. Connecting Mobility. Advancing Clean Energy.",
   "address": "The SilverBird Entertainment Center, By Musa Yar'Adua Center, Central Business District, Abuja, Nigeria.",
-  "locations": ["Abuja", "Lagos", "Port Harcourt"],
+  "locations": [
+    "Abuja",
+    "Lagos",
+    "Port Harcourt"
+  ],
   "mapQuery": "Silverbird Entertainment Centre, Abuja",
   "phone": "",
   "email": "",
-  "whatsappNumber": "",
+  "whatsappNumber": "2349063315492",
+  "whatsappLink": "https://wa.link/sev2w5",
   "whatsappMessage": "Hello 5Points Electric Technology, I would like to make an enquiry.",
-  "socials": { "linkedin": "", "x": "", "facebook": "", "instagram": "" },
+  "socials": {
+    "linkedin": "",
+    "x": "",
+    "facebook": "",
+    "instagram": ""
+  },
   "showSampleContent": false
 }

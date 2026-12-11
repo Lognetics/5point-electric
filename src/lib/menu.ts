@@ -1,5 +1,6 @@
 import { getCars, getImages, getSettings } from "./content";
 import { formatPrice } from "./cars";
+import { whatsappLink } from "./site";
 import { PRODUCT_CATEGORIES, PROJECT_CATEGORIES } from "./taxonomy";
 
 export type MenuLink = { label: string; href: string; text?: string; icon?: string };
@@ -96,7 +97,7 @@ export function getMenu(): MenuSection[] {
       overview: "Contact us",
       links: [
         { label: "Send an Enquiry", href: "/contact#enquiry", text: "We'll get back to you", icon: "mail" },
-        { label: "Get a Quote", href: "/quote", text: "Request a quote or consultation", icon: "file" },
+        { label: "Get a Quote", href: whatsappLink(s) || "/quote", text: "Chat with us on WhatsApp", icon: "file" },
         { label: "Our Abuja Office", href: "/contact#office", text: "Find us on the map", icon: "pin" },
       ],
       feature: { kind: "contact", address: s.address, phone: s.phone, email: s.email, whatsapp: s.whatsappNumber },

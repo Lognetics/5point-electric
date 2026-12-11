@@ -217,6 +217,7 @@ collections:
           - { name: phone, label: Phone number, widget: string, required: false }
           - { name: email, label: Email address, widget: string, required: false }
           - { name: whatsappNumber, label: WhatsApp number with country code, hint: "For example 234 followed by the number. The WhatsApp button appears once this is set.", widget: string, required: false }
+          - { name: whatsappLink, label: "WhatsApp link used by every WhatsApp and Get a Quote button (e.g. https://wa.link/…)", widget: string, required: false }
           - { name: whatsappMessage, label: WhatsApp starter message, widget: string, required: false }
           - name: socials
             label: Social media links
