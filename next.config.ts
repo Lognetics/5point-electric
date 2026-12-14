@@ -4,12 +4,13 @@ const isDev = process.env.NODE_ENV !== "production";
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com`,
+  // Google tag (Ads conversions and GA4) domains, per Google's CSP guidance.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://www.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.ng",
   "font-src 'self'",
-  "connect-src 'self'",
-  "frame-src https://www.google.com https://challenges.cloudflare.com",
+  "connect-src 'self' https://www.google.com.ng https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com",
+  "frame-src https://www.google.com https://challenges.cloudflare.com https://*.doubleclick.net https://www.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

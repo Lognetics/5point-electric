@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { ApertureIntro } from "@/components/ApertureIntro";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <Analytics />
         {promo?.popup && <PromoPopup promo={promo} />}
         {settings.whatsappNumber && <LeadPopup number={settings.whatsappNumber} link={waLink} />}
         <script

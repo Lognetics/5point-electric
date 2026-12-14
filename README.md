@@ -28,6 +28,32 @@ Until email delivery is configured, production forms show an error and nothing i
 
 The WhatsApp button stays hidden until a number is set, and unset contact details show as "to be confirmed".
 
+## Google Ads conversion tracking
+
+The Google tag for Ads account `AW-17136017888` loads on every page, which covers tag verification and remarketing audiences. Each conversion only starts counting once its label is added in Vercel (Project > Settings > Environment Variables), followed by a redeploy:
+
+| Variable | Where to find it |
+|---|---|
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Optional. The site already uses `AW-17136017888`; set this only to switch to another Ads account |
+| `NEXT_PUBLIC_ADS_LABEL_WHATSAPP` | Conversion label of a "Contact" action for WhatsApp clicks |
+| `NEXT_PUBLIC_ADS_LABEL_LEAD_FORM` | Conversion label of a "Submit lead form" action for the 5-second quote popup |
+| `NEXT_PUBLIC_ADS_LABEL_ENQUIRY` | Conversion label of a "Submit lead form" action for the contact, quote and product forms |
+| `NEXT_PUBLIC_ADS_LABEL_CALL` | Conversion label of a "Phone call lead" action for taps on the phone number |
+| `NEXT_PUBLIC_GA4_ID` | Optional: a Google Analytics 4 `G-…` ID |
+
+The label is the part after the slash in `send_to: 'AW-123456789/AbC-D_efGhIj'`.
+
+Enhanced conversions are built in: lead forms send the visitor's phone number and email to Google (hashed) so more leads are matched to ad clicks. Turn it on in Google Ads > Goals > Settings > Enhanced conversions > Google tag.
+
+What counts as a conversion:
+
+- Any click on a WhatsApp link anywhere on the site (Get a Quote, the floating button, the popup's direct button)
+- Sending the quote popup (counted once as a lead form, not again as a WhatsApp click)
+- A successful contact, quote or product enquiry
+- A tap on a `tel:` phone link
+
+Visits from ads keep their `gclid` and `utm_campaign` for the session, and popup messages sent to WhatsApp end with "Source: Google Ads", so the team can see which leads came from ads.
+
 ## Editing content
 
 **Locally:** run `npm run cms` and `npm run dev` together, then open http://localhost:3000/admin and choose Login. Changes are written straight to `content/`.

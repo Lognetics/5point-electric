@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { SERVICES } from "@/lib/taxonomy";
+import { trackConversion } from "@/lib/analytics";
 import { ArrowRoll } from "./Cta";
 
 type Props = {
@@ -96,6 +97,7 @@ export function EnquiryForm({
         fieldErrors?: Record<string, string>;
       };
       if (result.ok) {
+        trackConversion("enquiry", { service }, { phone: String(data.phone ?? ""), email: String(data.email ?? "") });
         setStatus("sent");
         form.reset();
         setTimeout(() => statusRef.current?.focus(), 0);

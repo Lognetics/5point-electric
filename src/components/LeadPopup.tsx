@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import { SERVICES } from "@/lib/taxonomy";
+import { adSourceNote, trackConversion } from "@/lib/analytics";
 import { pauseScroll } from "./SmoothScroll";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -79,7 +80,9 @@ export function LeadPopup({ number, link }: { number: string; link: string | nul
       `Phone Number: ${values.phone.trim()}`,
       `Service of Interest: ${values.service}`,
       ...(values.info.trim() ? [`Additional Information: ${values.info.trim()}`] : []),
+      ...(adSourceNote() ? ["", adSourceNote()] : []),
     ].join("\n");
+    trackConversion("lead_form", { service: values.service }, { phone: values.phone });
     const url = `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
     // "noopener" would make window.open return null, so detach the new tab by hand instead.
     const win = window.open(url, "_blank");
